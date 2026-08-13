@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-sales-agent
+  namespace: enterprise-ai-agents
+  labels: {app: enterprise-sales-agent, version: v1.6.8}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector: {matchLabels: {app: enterprise-sales-agent}}
+  template:
+    metadata:
+      labels: {app: enterprise-sales-agent, version: v1.6.8}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8144", prometheus.io/path: "/metrics"}
+    spec:
+      serviceAccountName: enterprise-sales-agent
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: enterprise-sales-agent}}
+      containers:
+        - name: app
+          image: enterprise-sales-agent:1.6.8
+          imagePullPolicy: IfNotPresent
+          ports: [{name: http, containerPort: 8144}]
+          envFrom:
+            - configMapRef: {name: sales-agent-config}
+            - secretRef: {name: sales-agent-secrets, optional: true}
+          env:
+            - {name: ENTERPRISE_SALES_AGENT_HOME, value: /var/run/agentlab}
+          startupProbe: {httpGet: {path: /api/health, port: http}, failureThreshold: 30, periodSeconds: 2}
+          readinessProbe: {httpGet: {path: /api/health, port: http}, periodSeconds: 5, timeoutSeconds: 2}
+          livenessProbe: {httpGet: {path: /api/health, port: http}, periodSeconds: 10, timeoutSeconds: 2}
+          resources:
+            requests: {cpu: 200m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: runtime-state, mountPath: /var/run/agentlab}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: runtime-state
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

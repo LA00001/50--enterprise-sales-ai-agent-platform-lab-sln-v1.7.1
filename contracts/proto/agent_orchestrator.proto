@@ -1,0 +1,19 @@
+syntax = "proto3";
+package enterprise.sales.agent.v1;
+service AgentOrchestrator {
+  rpc SubmitRun(SubmitRunRequest) returns (RunAccepted);
+  rpc GetRun(GetRunRequest) returns (RunRecord);
+  rpc StreamRun(GetRunRequest) returns (stream AgentEvent);
+}
+message SubmitRunRequest {
+  string account_id = 1;
+  string goal = 2;
+  string strategy = 3;
+  string idempotency_key = 4;
+  double max_discount_pct = 5;
+  string runtime = 6;
+}
+message RunAccepted { string run_id = 1; string status = 2; string correlation_id = 3; }
+message GetRunRequest { string run_id = 1; }
+message RunRecord { string run_id = 1; string status = 2; string json_payload = 3; }
+message AgentEvent { string event_id = 1; string run_id = 2; string event_type = 3; string source = 4; string json_payload = 5; }

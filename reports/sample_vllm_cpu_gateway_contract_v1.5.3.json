@@ -1,0 +1,29 @@
+{
+  "version": "1.5.3",
+  "disclaimer": "Controlled contract validation; not a Windows/WSL2 hardware execution record.",
+  "profile": {
+    "name": "Local vLLM CPU",
+    "execution_mode": "cpu_only",
+    "gpu_used": false,
+    "optional_in_full_bootstrap": true,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "max_model_len": 512,
+    "kv_cache_gib": 1
+  },
+  "memory_preflight": {
+    "measured_at_runtime": true,
+    "uses_checkpoint_size": true,
+    "uses_mem_available": true,
+    "kv_cache_gib": 1,
+    "minimum_required_by_env": "positive integer GiB",
+    "insufficient_memory_result": "completed_with_skipped_true",
+    "fallback_to_other_providers": true
+  },
+  "process_lifecycle": {
+    "single_process_group": true,
+    "tracks_main_and_workers": true,
+    "orphan_detection": true,
+    "full_group_cleanup": true
+  },
+  "target_machine_validation_required": true
+}

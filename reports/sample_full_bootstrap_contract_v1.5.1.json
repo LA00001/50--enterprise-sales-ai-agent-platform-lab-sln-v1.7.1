@@ -1,0 +1,145 @@
+{
+  "version": "1.5.3",
+  "operation": "full_bootstrap",
+  "resumable": true,
+  "steps": [
+    {
+      "id": "preflight",
+      "label": "Windows/Python/API/disk",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "python",
+      "label": "Enterprise Python and LangGraph",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "wsl",
+      "label": "WSL2 and Ubuntu",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "vllm",
+      "label": "Memory-safe Local vLLM CPU preparation",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "AI provider discovery",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "gateway",
+      "label": "Local Gateway and failover",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "agent_e2e",
+      "label": "Agent workflow through selected AI",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "validation",
+      "label": "Tests/benchmark/resilience",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Optional Docker",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "Client chat",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    }
+  ],
+  "low_memory_contract": {
+    "vllm_step": "skipped",
+    "bootstrap_continues": true,
+    "requires_ready_alternative": [
+      "Ollama",
+      "LM Studio",
+      "Remote vLLM/TGI"
+    ]
+  },
+  "success_contract": {
+    "provider": "openai_compatible",
+    "model": "sales-local",
+    "gateway_running": true,
+    "workflow_completed": true,
+    "finish_reason": "stop",
+    "format_contract_valid": true,
+    "local_vllm_cpu_required": false
+  }
+}

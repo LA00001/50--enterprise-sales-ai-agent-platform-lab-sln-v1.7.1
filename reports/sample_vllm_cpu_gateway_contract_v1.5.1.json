@@ -1,0 +1,25 @@
+{
+  "version": "1.5.3",
+  "disclaimer": "Controlled contract validation; not a Windows/WSL2 hardware execution record.",
+  "profile": {
+    "name": "Local vLLM CPU",
+    "execution_mode": "cpu_only",
+    "gpu_used": false,
+    "optional_in_full_bootstrap": true
+  },
+  "memory_preflight": {
+    "checkpoint_gib": 0.92,
+    "kv_cache_gib": 1.0,
+    "estimated_required_gib": 4.02,
+    "example_available_gib": 1.71,
+    "memory_safe": false,
+    "expected_action": "skip CPU start and continue through a ready GPU/remote provider"
+  },
+  "process_lifecycle": {
+    "single_process_group": true,
+    "tracks_main_and_workers": true,
+    "orphan_detection": true,
+    "full_group_cleanup": true
+  },
+  "target_machine_validation_required": true
+}

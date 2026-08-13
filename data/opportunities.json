@@ -1,0 +1,56 @@
+[
+  {
+    "opportunity_id": "opp-101",
+    "account_id": "acc-001",
+    "product": "оборотное финансирование",
+    "amount_mln": 850,
+    "stage": "negotiation",
+    "engagement": 82,
+    "risk": 25
+  },
+  {
+    "opportunity_id": "opp-102",
+    "account_id": "acc-001",
+    "product": "AI-прогнозирование",
+    "amount_mln": 120,
+    "stage": "proposal",
+    "engagement": 73,
+    "risk": 20
+  },
+  {
+    "opportunity_id": "opp-201",
+    "account_id": "acc-002",
+    "product": "управление ликвидностью",
+    "amount_mln": 410,
+    "stage": "discovery",
+    "engagement": 65,
+    "risk": 30
+  },
+  {
+    "opportunity_id": "opp-202",
+    "account_id": "acc-002",
+    "product": "международные расчёты",
+    "amount_mln": 260,
+    "stage": "contract",
+    "engagement": 90,
+    "risk": 18
+  },
+  {
+    "opportunity_id": "opp-301",
+    "account_id": "acc-003",
+    "product": "сезонная кредитная линия",
+    "amount_mln": 600,
+    "stage": "proposal",
+    "engagement": 70,
+    "risk": 38
+  },
+  {
+    "opportunity_id": "opp-401",
+    "account_id": "acc-004",
+    "product": "эквайринг и loyalty",
+    "amount_mln": 330,
+    "stage": "negotiation",
+    "engagement": 86,
+    "risk": 22
+  }
+]

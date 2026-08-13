@@ -1,0 +1,130 @@
+{
+  "benchmark_id": "bench-123bd17bddde",
+  "strategies": {
+    "sequential": {
+      "task_success_rate": 1.0,
+      "approval_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "mean_latency_ms": 65.20264325007474,
+      "p95_latency_ms": 70.09262310003805,
+      "rows": [
+        {
+          "case_id": "eval-01",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 63.996792000125424,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-02",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 71.16835800002264,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-03",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 62.928233000093314,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-04",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 62.7171900000576,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        }
+      ]
+    },
+    "parallel": {
+      "task_success_rate": 1.0,
+      "approval_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "mean_latency_ms": 26.195160999975542,
+      "p95_latency_ms": 26.239212749840135,
+      "rows": [
+        {
+          "case_id": "eval-01",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.201680999974997,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-02",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.245835999816336,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-03",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.173414000140838,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-04",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.159712999969997,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        }
+      ]
+    },
+    "parallel_reflection": {
+      "task_success_rate": 1.0,
+      "approval_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "mean_latency_ms": 26.110440499905962,
+      "p95_latency_ms": 26.242052149939354,
+      "rows": [
+        {
+          "case_id": "eval-01",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.054682999983925,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-02",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.27018299995143,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-03",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.082643999870925,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        },
+        {
+          "case_id": "eval-04",
+          "success": true,
+          "approval_correct": true,
+          "latency_ms": 26.03425199981757,
+          "tool_accuracy": 1.0,
+          "evidence_count": 7
+        }
+      ]
+    }
+  },
+  "cases": 4,
+  "parallelism_gain": 2.489
+}

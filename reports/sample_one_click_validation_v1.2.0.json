@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "operation": "current_checks",
+  "status": "completed",
+  "tests_returncode": 0,
+  "benchmark_id": "bench-910840ba06ae",
+  "parallelism_gain": 2.454,
+  "strategies": {
+    "sequential": {
+      "task_success_rate": 1.0,
+      "approval_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "mean_latency_ms": 62.18652475007502,
+      "p95_latency_ms": 62.619188900077916
+    },
+    "parallel": {
+      "task_success_rate": 1.0,
+      "approval_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "mean_latency_ms": 25.34075950006809,
+      "p95_latency_ms": 25.445481250039848
+    },
+    "parallel_reflection": {
+      "task_success_rate": 1.0,
+      "approval_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "mean_latency_ms": 25.3428947500538,
+      "p95_latency_ms": 25.385713950072386
+    }
+  },
+  "failure_drill_returncode": 0,
+  "integrations_ready": [
+    "REST API",
+    "Server-Sent Events",
+    "OpenAI-compatible LLM",
+    "WebSocket gateway",
+    "gRPC service",
+    "OpenTelemetry"
+  ],
+  "disclaimer": "One-click local validation in the build environment; optional LangGraph and Docker enterprise services were not installed/launched here."
+}

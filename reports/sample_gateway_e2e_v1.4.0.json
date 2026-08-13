@@ -1,0 +1,55 @@
+{
+  "version": "1.4.0",
+  "disclaimer": "Controlled OpenAI-compatible upstream validates routing semantics; this is not evidence of a real external GPU server or production SLA.",
+  "gateway": {
+    "running": true,
+    "host": "127.0.0.1",
+    "port": 43857,
+    "base_url": "http://127.0.0.1:43857/v1",
+    "gateway_api_key_configured": true,
+    "gateway_model_alias": "sales-local",
+    "inference_mode": "proxy_only_no_local_inference",
+    "upstreams": [
+      {
+        "name": "Controlled remote vLLM/TGI-compatible GPU endpoint",
+        "base_url": "http://127.0.0.1:34363/v1",
+        "enabled": true,
+        "timeout_seconds": 300.0,
+        "model": "controlled-gpu-model",
+        "secret_configured": true
+      }
+    ],
+    "stats": {
+      "requests_total": 2,
+      "successful_requests": 2,
+      "failed_requests": 0,
+      "failovers_total": 0,
+      "upstream_requests": {
+        "Controlled remote vLLM/TGI-compatible GPU endpoint": 2
+      },
+      "last_upstream": "Controlled remote vLLM/TGI-compatible GPU endpoint",
+      "last_error": "",
+      "last_request_at": 1786118610.4396517
+    }
+  },
+  "workflow": {
+    "provider": "openai_compatible",
+    "model": "sales-local",
+    "llm_calls": 2,
+    "llm_fallback_count": 0,
+    "fallback_used": false,
+    "llm_format_valid": true,
+    "error": null
+  },
+  "upstream_received_models": [
+    "controlled-gpu-model",
+    "controlled-gpu-model"
+  ],
+  "assertions": {
+    "proxy_only": true,
+    "two_calls_routed": true,
+    "alias_rewritten": true,
+    "no_fallback": true,
+    "contract_valid": true
+  }
+}

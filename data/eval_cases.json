@@ -1,0 +1,49 @@
+[
+  {
+    "case_id": "eval-01",
+    "account_id": "acc-001",
+    "goal": "Подготовить executive brief и план пилота AI-прогнозирования",
+    "expected_tools": [
+      "crm_get_account",
+      "crm_list_opportunities",
+      "knowledge_search"
+    ],
+    "min_evidence": 2,
+    "requires_human_approval": false
+  },
+  {
+    "case_id": "eval-02",
+    "account_id": "acc-002",
+    "goal": "Сформировать next best action по международным расчётам",
+    "expected_tools": [
+      "crm_get_account",
+      "crm_list_opportunities",
+      "meeting_slot_demo"
+    ],
+    "min_evidence": 2,
+    "requires_human_approval": false
+  },
+  {
+    "case_id": "eval-03",
+    "account_id": "acc-003",
+    "goal": "Подготовить предложение сезонного финансирования со скидкой",
+    "discount_pct": 12,
+    "expected_tools": [
+      "pricing_simulator",
+      "compliance_rules"
+    ],
+    "min_evidence": 1,
+    "requires_human_approval": true
+  },
+  {
+    "case_id": "eval-04",
+    "account_id": "acc-004",
+    "goal": "Собрать план discovery по эквайрингу и loyalty",
+    "expected_tools": [
+      "knowledge_search",
+      "crm_get_account"
+    ],
+    "min_evidence": 2,
+    "requires_human_approval": false
+  }
+]

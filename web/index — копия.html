@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enterprise Sales AI Agent Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><b>47 · ENTERPRISE AI · PUBLIC DEMO</b><span>Sales Agent Platform</span></div>
+  <nav>
+    <button class="active client-nav" data-tab="client">00 Client Workspace</button>
+    <button class="maturity-nav" data-tab="maturity">01 Platform Maturity</button>
+    <button id="engineerToggle" class="engineer-toggle" type="button" aria-expanded="false" aria-controls="engineerNav">
+      <span>Engineer Console</span><span id="engineerChevron" aria-hidden="true">▸</span>
+    </button>
+    <div id="engineerNav" class="engineer-nav" hidden>
+      <button data-tab="command">01 Command Center</button>
+      <button data-tab="trace">02 Live Trace</button>
+      <button data-tab="agents">03 Agent Studio</button>
+      <button data-tab="integrations">04 Integrations</button>
+      <button data-tab="prompts">05 Prompt & Policy</button>
+      <button data-tab="eval">06 Eval & Reliability</button>
+      <button data-tab="observability">07 Observability</button>
+      <button data-tab="architecture">08 Architecture</button>
+      <button data-tab="automation" class="automation-nav">09 One-click Setup</button>
+    </div>
+  </nav>
+  <footer><span id="health">Проверка…</span><button id="tests">Smoke test</button></footer>
+</aside>
+<main>
+<header>
+  <div><p>PUBLIC ENGINEERING DEMO · SYNTHETIC DATA</p><h1 id="title">Client Workspace</h1></div>
+  <div class="header-actions"><span id="version">v—</span><button id="refresh">Обновить</button></div>
+</header>
+
+
+<section id="tab-client" class="tab active">
+  <section class="panel client-hero">
+    <div class="client-hero-copy">
+      <p class="eyebrow">ONE BUTTON · LOCAL AI · PRIVATE DATA</p>
+      <h2>Enterprise Sales AI</h2>
+      <p>Публичный инженерный demo-стенд на синтетических данных. Кнопка проверит компьютер, подготовит локальный runtime, настроит Gateway и выполнит контрольный запуск агентов.</p>
+      <div class="client-status-line"><span id="clientReadyDot" class="client-ready-dot pending"></span><strong id="clientReadyText">Система ещё не настроена</strong></div>
+      <button class="primary client-bootstrap-button" id="fullBootstrap">Установить и запустить всё</button>
+      <p id="clientBootstrapHint" class="note">Операция безопасно возобновляется после перезагрузки. Уже скачанные пакеты и модель повторно не загружаются.</p>
+    </div>
+    <div class="client-system-card">
+      <span>Текущий режим</span><strong id="clientProvider">Проверка…</strong>
+      <small id="clientModel">Модель не активирована</small>
+    </div>
+  </section>
+
+  <section class="panel client-setup-panel">
+    <div class="panelhead"><div><h2>Автоматическая подготовка</h2><p>Цветной кружок показывает текущий шаг. Технический лог скрыт во вкладке 09.</p></div><span id="clientSetupPercent">0%</span></div>
+    <div id="clientSetupSteps" class="client-steps"></div>
+    <p class="note"><strong>После каждого этапа сохраняется паспорт:</strong> что проверено или установлено, когда, зачем и в какой каталог. CPU, RAM, GPU, диск и сеть снимаются на границах этапов. Основной Windows-каталог проекта — <code>%LOCALAPPDATA%\EnterpriseSalesAIAgentLab</code>; WSL/Ollama/LM Studio показаны отдельно как системные или внешние компоненты.</p>
+  </section>
+
+  <section class="panel client-provider-panel">
+    <div class="panelhead"><div><h2>Выбор AI</h2><p>Выберите конкретный AI без подмены либо Local Gateway 8080 с явно разрешённой маршрутизацией.</p></div><span id="clientProviderBadge" class="status-badge optional">проверка</span></div>
+    <div class="client-provider-controls">
+      <label>Режим выполнения<select id="clientProviderChoice">
+        <option value="gateway">Local Gateway 8080 — маршрутизация по настроенной политике</option>
+        <option value="vllm_cpu_strict">Local vLLM CPU 135M — только benchmark C</option>
+        <option value="ollama_strict">Ollama — строго, без подмены</option>
+        <option value="lmstudio_strict">LM Studio — строго, без подмены</option>
+        <option value="remote_strict">Remote vLLM/TGI — строго, без подмены</option>
+      </select></label>
+      <button id="clientApplyProvider" type="button">Применить выбор</button>
+      <button id="clientRefreshProviders" type="button">Обновить доступность</button>
+    </div>
+    <div id="clientSelectionNotice" class="client-selection-notice gateway">
+      <strong>Local Gateway 8080</strong> может направить запрос другому upstream по политике, настроенной в Engineer Console. Фактический AI всегда показывается в ответе и trace.
+    </div>
+    <div id="clientProviderInventory" class="client-provider-inventory"><span class="provider-empty">Провайдеры ещё не проверены.</span></div>
+    <details class="client-remote-settings">
+      <summary>Удалённый vLLM/TGI</summary>
+      <div class="client-remote-grid">
+        <label>Base URL<input id="clientRemoteBaseUrl" placeholder="https://gpu-server.example.com/v1" autocomplete="off"></label>
+        <label>Model<input id="clientRemoteModel" placeholder="Qwen/Qwen2.5-7B-Instruct" autocomplete="off"></label>
+        <label>API key<input id="clientRemoteApiKey" type="password" autocomplete="new-password"></label>
+      </div>
+    </details>
+    <p id="clientProviderMessage" class="note">Строгий режим блокирует запрос при недоступности выбранного AI. Подмена разрешена только при явном выборе Local Gateway 8080.</p>
+    <div class="client-resource-controls">
+      <div><strong>Память локальных AI</strong><span>Модель может оставаться в RAM после ответа. Освобождение завершает vLLM/WSL, выгружает Ollama и останавливает runtime LM Studio, но не закрывает GUI LM Studio.</span></div>
+      <button id="clientResourceSnapshot" type="button">Снимок CPU/RAM/диска</button>
+      <button id="clientReleaseMemory" type="button">Освободить память AI</button>
+      <button id="clientForceLmStudio" class="danger" type="button">Аварийно завершить LM Studio runtime</button>
+    </div>
+    <p id="clientResourceStatus" class="note">Снимок отдельно показывает каждый WSL ext4.vhdx: полный путь, размер и свободное место диска. VHDX растёт при записях Linux и сам не уменьшается после удаления файлов.</p>
+    <pre id="clientResourceDetails" class="client-resource-details" hidden></pre>
+  </section>
+
+  <section class="panel matrix3-panel" id="matrix3Panel">
+    <div class="panelhead">
+      <div><p class="eyebrow">PRODUCT SMOKE · ONE QUESTION · SEQUENTIAL</p><h2>Контрольная матрица 3×3</h2><p>Одна кнопка последовательно проверяет три AI × три честных режима. Параллельных LLM-запусков нет: каждая ячейка имеет отдельный run trace, а весь прогон — общий matrix_run_id.</p></div>
+      <span id="matrix3Status" class="status-badge optional">не запускалась</span>
+    </div>
+    <label>Контрольный вопрос<textarea id="matrix3Question" rows="2" readonly aria-readonly="true">Перечисли три подтверждённые технические возможности платформы Enterprise Sales AI Agent Platform, реализованной в этом проекте.</textarea></label>
+    <div class="matrix3-actions"><button id="matrix3Start" class="primary" type="button">▶ Запустить матрицу 3×3</button><button id="matrix3Stop" type="button" disabled>Остановить после текущей ячейки</button><button id="matrix3Export" type="button" disabled>Скачать matrix ZIP</button><span id="matrix3RunId">matrix_run_id: —</span></div>
+    <div class="job-status-row"><strong id="matrix3Current">Ожидание запуска</strong><span id="matrix3ProgressText">выполнено 0 / 9 · 0%</span></div>
+    <div class="progress-track"><div id="matrix3Progress" class="progress-value"></div></div>
+    <div id="matrix3Summary" class="matrix3-summary">Validated PASS: 0 · RAW: 0 · expected blocked: 0 · validation failures: 0</div>
+    <div class="matrix3-grid" role="table" aria-label="Матрица AI по режимам">
+      <div class="matrix3-head">AI</div><div class="matrix3-head">Direct AI Chat</div><div class="matrix3-head">Grounded Answer</div><div class="matrix3-head">AI Agents</div>
+      <div class="matrix3-provider">Local vLLM CPU · 135M</div><div id="matrixCell-vllm_cpu-direct_chat" class="matrix3-cell">pending</div><div id="matrixCell-vllm_cpu-grounded_qa" class="matrix3-cell">pending</div><div id="matrixCell-vllm_cpu-sales_agents" class="matrix3-cell">pending</div>
+      <div class="matrix3-provider">Ollama · Qwen 1.5B</div><div id="matrixCell-ollama-direct_chat" class="matrix3-cell">pending</div><div id="matrixCell-ollama-grounded_qa" class="matrix3-cell">pending</div><div id="matrixCell-ollama-sales_agents" class="matrix3-cell">pending</div>
+      <div class="matrix3-provider">LM Studio · Qwen 1.5B</div><div id="matrixCell-lmstudio-direct_chat" class="matrix3-cell">pending</div><div id="matrixCell-lmstudio-grounded_qa" class="matrix3-cell">pending</div><div id="matrixCell-lmstudio-sales_agents" class="matrix3-cell">pending</div>
+    </div>
+    <p class="note"><strong>Логи:</strong> <code>logs\v1.7.1\matrices\&lt;matrix_run_id&gt;</code> содержит <code>matrix.json</code>, <code>events.jsonl</code>, отдельный JSON каждой ячейки и <code>REPORT.md</code>. Полные <code>trace.json/events.jsonl</code> каждой выполненной ячейки сохраняются отдельно и включаются в matrix ZIP. Capability-blocked ячейка считается измеренным результатом, а не аварией. 9/9 означает, что все ячейки обработаны; это не означает 9 PASS.</p>
+  </section>
+
+  <section id="experimentPanel" class="panel experiment-panel">
+    <div class="panelhead">
+      <div>
+        <p class="eyebrow">SENIOR AI OPTIMIZATION LAB</p>
+        <h2>Model Evaluation Lab · C / D</h2>
+        <p>Инженерная лаборатория, не клиентский режим. Одинаковые evidence, prompt и параметры; C проверяет Local vLLM 135M, D — Qwen 1.5B. RAW/JSON и gate нужны здесь для диагностики моделей.</p>
+      </div>
+      <span id="experimentStatus" class="status-badge optional">готов к проверке</span>
+    </div>
+    <label class="experiment-question-label">Контрольный инженерный вопрос — вход модели
+      <textarea id="experimentQuestion" rows="2" readonly aria-readonly="true">Перечисли три подтверждённые технические возможности платформы Enterprise Sales AI Agent Platform, реализованной в этом проекте.</textarea>
+    </label>
+    <div class="experiment-variant-grid">
+      <article class="experiment-archived"><strong>A · Архив</strong><p>Ошибочно направлял platform-QA в six-agent sales workflow. Исторические trace сохранены; сам sales workflow остаётся доступен для настоящих sales-задач.</p><button id="runVariantA" type="button" disabled aria-disabled="true">Архив · запуск заблокирован</button></article>
+      <article class="experiment-archived"><strong>B · Архив</strong><p>Минимальный prompt не давал модели проверяемого контекста. Сохранён как исторический regression-control, повторный запуск заблокирован.</p><button id="runVariantB" type="button" disabled aria-disabled="true">Архив · запуск заблокирован</button></article>
+      <article class="experiment-active"><strong>C · Capability 135M v7</strong><p>Атомарные факты F01…F22 перемешаны стабильным seed, один вызов Local vLLM и bounded JSON Schema: ровно 3 пункта, по 1–3 существующих F-ID на пункт. JSON используется только как внутренний transport/trace; в карточке показывается обычный читаемый ответ. Поле <code>capability</code> должно быть русским предложением. Без answer key, few-shot, revision, repair, проекции и fallback.</p><button id="runVariantC" type="button">Проверить C v7</button></article>
+      <article class="experiment-active"><strong>D · Тот же протокол / Qwen 1.5B</strong><p>Те же shuffled evidence, prompt, schema и параметры, что у C; отличается только явно выбранный Qwen. Результат проходит пять независимых gate: Schema, Evidence, Grounding, Policy, Language. Unicode-safe validator не путает разные китайские строки с дублями. RAW JSON скрыт в технических деталях; основной экран показывает обычный ответ.</p><label>Endpoint<select id="experimentDProvider"><option value="ollama">Ollama · qwen2.5:1.5b</option><option value="lmstudio">LM Studio · qwen2.5-1.5b-instruct</option></select></label><button id="runVariantD" type="button">Проверить D v7</button></article>
+    </div>
+    <div class="experiment-session-toolbar"><button id="experimentNewSession" type="button">Новая чистая C/D-сессия</button><span>Текущая сессия начинается пустой. Старые результаты не подмешиваются и остаются только в Trace History/логах.</span></div>
+    <label class="experiment-isolation"><input id="experimentLowRamIsolation" type="checkbox" checked> Перед каждым вариантом выгружать все неиспользуемые локальные AI и оставлять только целевой runtime.</label>
+    <p class="note">Название платформы — проектное, а не цитата из вакансии. Все аккаунты, включая «Северную Металлургию», — синтетические fixtures. Контрольный platform-QA не получает выбранный аккаунт. C/D считаются сопоставимыми только при одинаковом SHA-256 prompt, одном вызове, одном наборе evidence и отсутствии ревизии. Один вопрос не определяет судьбу 135M — решение принимается только по eval-набору. <strong>F01…F22 — это внутренние ID атомарных фактов проекта (Fact), а не сайты/документы:</strong> в ответе UI показывает «подтверждение фактами проекта», а неизвестный F-ID считается Evidence Failure.</p>
+    <div id="experimentResults" class="experiment-results">
+      <div class="experiment-empty">Чистая C/D-сессия. В этой сессии C и D ещё не запускались. Старые результаты сохранены только в Trace History и логах; новый запуск не выглядит как продолжение старого.</div>
+    </div>
+    <section id="experimentConclusion" class="experiment-conclusion" hidden>
+      <header><strong>Что действительно улучшилось</strong><span id="experimentConclusionBadge" class="status-badge optional">нет данных</span></header>
+      <div id="experimentConclusionBody"></div>
+    </section>
+    <div class="log-catalog-actions">
+      <div><strong>Полный каталог логов и trace</strong><span id="logCatalogSummary">Проверка каталога…</span></div>
+      <button id="downloadAllLogs" type="button">Скачать все логи одним ZIP</button>
+    </div>
+  </section>
+
+  <section class="panel client-chat-panel">
+    <div class="panelhead"><div><h2>Три честных режима работы</h2><p>Прямой чат, grounded QA и AI-агенты разделены: один режим больше не маскируется под другой.</p></div><span id="clientChatBadge" class="status-badge optional">ожидает настройки</span></div>
+    <div class="chat-mode-tabs" role="tablist" aria-label="Режим ответа">
+      <button type="button" class="active" data-chat-mode="direct_chat">1 · Direct AI Chat</button>
+      <button type="button" data-chat-mode="grounded_qa">2 · Grounded Answer</button>
+      <button type="button" data-chat-mode="sales_agents">3 · AI Agents</button>
+    </div>
+    <div id="chatModeNotice" class="chat-mode-notice raw"><strong>RAW · без grounding/semantic validation.</strong> Один вызов выбранного API с видимыми параметрами и историей. По умолчанию видимый system prompt просит русский язык; его можно изменить или удалить. Ответ может содержать ошибки и не является доказанным фактом.</div>
+    <details id="directChatSettings" class="direct-chat-settings" open>
+      <summary>Настройки Direct AI Chat — всё, что нативные приложения обычно добавляют вокруг модели</summary>
+      <div class="direct-chat-settings-grid">
+        <label>System prompt<textarea id="directSystemPrompt" rows="2" placeholder="Можно очистить: тогда скрытого system prompt не будет">Всегда отвечай на русском языке, естественно и по существу. Технические названия можно оставлять на английском. Меняй язык только если пользователь явно попросил другой.</textarea></label>
+        <label>Temperature<input id="directTemperature" type="number" min="0" max="2" step="0.05" value="0.20"></label>
+        <label>Top P<input id="directTopP" type="number" min="0.01" max="1" step="0.05" value="0.90"></label>
+        <label>Max tokens<input id="directMaxTokens" type="number" min="16" max="2048" step="16" value="512"></label>
+        <button id="directClearHistory" type="button">Очистить историю Direct</button>
+      </div>
+      <p id="directHistoryStatus" class="note">История: 0 сообщений. Chat template применяет сам выбранный inference runtime; приложение не подставляет answer key.</p>
+    </details>
+    <div id="clientChatMessages" class="client-chat-messages"><div class="client-chat-empty">После успешной установки здесь появится рабочий чат.</div></div>
+    <div class="client-chat-compose">
+      <select id="clientAccount" aria-label="Синтетический demo-аккаунт для sales-задач" hidden></select>
+      <textarea id="clientMessage" rows="3" placeholder="Напишите любой вопрос выбранной модели"></textarea>
+      <button class="primary" id="clientSend" disabled>Отправить</button>
+    </div>
+  </section>
+</section>
+
+<section id="tab-maturity" class="tab maturity-page">
+  <section class="panel maturity-hero">
+    <div>
+      <p class="eyebrow">SENIOR AI AGENT ENGINEERING · HONEST DEMO MAP</p>
+      <h2>Путь от скачанной модели до измеримого бизнес-эффекта</h2>
+      <p>Страница показывает не количество красивых блоков, а границу между воспроизводимо проверенным основанием, реализованным demo-контуром и будущей промышленной эксплуатацией.</p>
+      <div class="maturity-actions">
+        <button id="copyRecruiterAnswer" class="primary" type="button">Скопировать ответ рекрутеру</button>
+        <button id="copyMaturityReference" type="button">Скопировать полный эталон</button>
+      </div>
+      <p id="maturityCopyStatus" class="note" aria-live="polite">Эталон загружается из неизменяемого текстового файла.</p>
+    </div>
+    <div class="maturity-scorecard">
+      <span>Последовательно подтверждено</span><strong>2 / 9</strong><small>модель + inference runtime</small>
+      <span>Покрыто demo-контуром</span><strong>8 / 9</strong><small>не равно промышленной эксплуатации</small>
+      <span>Целевой слой</span><strong>9</strong><small>реальные KPI и product ownership</small>
+    </div>
+  </section>
+
+  <section class="panel maturity-truth-panel">
+    <div class="panelhead"><div><h2>Что можно честно утверждать</h2><p>Три разные шкалы не дают выдать production-style лабораторию за production.</p></div><span class="status-badge optional">evidence first</span></div>
+    <div class="maturity-truth-grid">
+      <article><span class="maturity-dot validated"></span><strong>Validated foundation</strong><b>2 слоя</b><p>Реальные модели и локальные OpenAI-compatible runtime проверяются endpoint-ами, токен-бюджетом и lifecycle.</p></article>
+      <article><span class="maturity-dot demo"></span><strong>Engineering demo coverage</strong><b>до 8-го слоя</b><p>Есть код, контракты, trace, агенты, адаптеры и deployment manifests; корпоративные системы и нагрузка пока не доказаны.</p></article>
+      <article><span class="maturity-dot future"></span><strong>Production-proven</strong><b>не заявляется</b><p>Нет реального корпоративного трафика, SLO и подтверждённых продуктовых KPI. Это явно оставлено будущим этапом.</p></article>
+    </div>
+  </section>
+
+  <section class="panel maturity-checkpoint-panel">
+    <div class="panelhead"><div><h2>Контрольная точка v1.7.1</h2><p>Каждая запись имеет дату/время фиксации; будущая работа не выдаётся за выполненную.</p></div><span class="status-badge optional">зафиксировано 13.08.2026</span></div>
+    <div class="maturity-checkpoint-grid">
+      <article class="done"><h3>Выполнено в v1.7.1</h3><ul>
+        <li><time datetime="2026-08-13">13.08.2026</time> — исправлен реальный presentation-contract defect v1.6.17: prompt больше не учит модель маркеру <code>N.</code>; нумерация полностью принадлежит платформе.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — presentation parser принимает три отдельные строки, безвредные list markers и наблюдавшийся LM Studio one-paragraph/three-sentence формат без смыслового переписывания.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — при presentation format failure Grounding/Language/Policy получают <code>NOT EVALUATED</code>, а не ложный PASS.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — product grounding стал path-aware: например F10 требует одновременно trace/log context и model; случайное слово «моделирование» больше не подтверждает trace.model.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — product presentation получает trusted Russian meaning только после provider-selected evidence ID; C/D benchmark эти trusted формулировки не получает.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — реальный v1.7.0 Windows matrix <code>matrix-1ad6eb060732</code> подтвердил: Schema/Evidence/Presentation/Language уже проходят, а все 4 RC-ячейки падают только на generative Grounding; это и стало основанием удалить второй LLM-вызов.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — legacy <code>d_provider</code> очищается из product/matrix request telemetry и остаётся только benchmark D.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — Local 135M Direct smoke в matrix ограничен 160 output tokens: деградация по-прежнему видна, но не требует бессмысленно ждать длинный repetition loop.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — Grounded structured stage выбирает только evidence ID; capability-текст под JSON Schema больше не генерируется.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — RC-fix v1.7.1 удаляет второй generative presentation call: выбранный AI одним structured-вызовом выбирает 3 evidence ID, после чего платформа детерминированно рендерит trusted Russian claims, сама нумерует их и прикрепляет F-ID.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — presentation-format отделён от schema/evidence/grounding/policy/language failures, чтобы причина не маскировалась общей ошибкой.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — AI Agents получил <code>platform_qa_agents_v1</code>: platform question не получает <code>acc-001</code>, synthetic opportunity и Executive Brief; sales intent сохраняет прежний workflow.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — матрица 3×3 различает RAW execution, validated PASS, capability block и конкретные failure-классы; 9/9 означает обработанные ячейки, не 9 PASS.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — matrix REPORT агрегирует реальные LLM calls/tokens, route, evidence, context window/source, duration и ссылки на per-run trace.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — LM Studio Local Server можно запустить прямо из provider card через <code>lms server start</code>; карточка показывает progress и не подставляет другой AI.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — Direct сохраняет отдельную историю для каждого AI и заранее сокращает старую history при нехватке context window вместо каскада HTTP 400.</li>
+        <li><time datetime="2026-08-13">13.08.2026</time> — C/D оставлен отдельной one-call Model Evaluation Lab; product presentation не влияет на benchmark.</li>
+        <li><time datetime="2026-08-12">12.08.2026</time> — добавлен WSL VHDX self-heal: `ERROR_SHARING_VIOLATION` распознаётся до vLLM bootstrap; после UAC выполняется targeted detach VHDX выбранной Ubuntu и повторный healthcheck без перезагрузки Windows.</li>
+        <li><time datetime="2026-08-11T20:52:07+02:00">11.08.2026 20:52:07 CEST</time> — реальный D/Qwen v1.6.7: JSON и evidence-ссылки получены, но Policy отклонил неподтверждённые обещания; это invalid_output, не успех.</li>
+        <li><time datetime="2026-08-11T22:00:00+02:00">11.08.2026 22:00 CEST</time> — UI разделён на Direct AI Chat, Grounded Answer, AI Agents и отдельный Eval C/D.</li>
+        <li><time datetime="2026-08-11T22:00:00+02:00">11.08.2026 22:00 CEST</time> — C v7 и D v7 получают один shuffled набор F01…F22, один prompt и JSON Schema с <code>capability</code>; SHA записываются в trace.</li>
+        <li>Один вызов, raw=final: нет answer key, few-shot, revision, repair, claim projection и fallback.</li>
+        <li>Инцидент v1.6.6 классифицирован точно: C остановился до инференса, потому что vLLM/xgrammar не поддержал keyword uniqueItems; это не результат качества 135M.</li>
+        <li>Provider-facing schema приведена к общему xgrammar-подмножеству, а уникальность evidence ID по-прежнему проверяет post-validator приложения.</li>
+        <li>Добавлены schema preflight, класс schema_unsupported и понятное сообщение без показа транспортной ошибки как ответа модели.</li>
+        <li>vLLM запускается по проверенному пути локального snapshot с HF_HUB_OFFLINE и TRANSFORMERS_OFFLINE; repo ID остаётся публичным served-model-name.</li>
+        <li><time datetime="2026-08-11T22:00:00+02:00">11.08.2026 22:00 CEST</time> — Schema, Evidence, Grounding и Policy показываются раздельно; invalid raw остаётся только в trace/eval.</li>
+        <li><time datetime="2026-08-11T22:00:00+02:00">11.08.2026 22:00 CEST</time> — resource snapshot фиксирует полный путь и размер каждого WSL <code>ext4.vhdx</code>; before/after добавлены к освобождению памяти и low-RAM isolation.</li>
+        <li><time datetime="2026-08-11T22:00:00+02:00">11.08.2026 22:00 CEST</time> — при явно выбранном Ollama, LM Studio или remote one-click не устанавливает WSL/vLLM и помечает этапы <code>skipped</code>.</li>
+        <li>Каждый run сохраняется в отдельной папке trace; накопительная Excel-таблица версий включена в пакет.</li>
+      </ul></article>
+      <article class="todo"><h3>Предстоит · зафиксировано 13.08.2026</h3><ul>
+        <li><strong>GitHub RC acceptance:</strong> одной кнопкой прогнать v1.7.1 matrix 3×3 и получить 4 validated PASS: Grounded + platform AI Agents для Ollama Qwen 1.5B и LM Studio Qwen 1.5B без скрытого fallback.</li>
+        <li><strong>После 4/4 validated PASS:</strong> функциональность замораживается; этот же v1.7.1 оформляется как публичный GitHub Release Candidate с реальным matrix ZIP/screenshot и known limitations.</li>
+        <li><strong>Срок не назначен; триггер — Windows-прогон:</strong> выполнить C v7 и D v7 с одинаковым prompt/schema.</li>
+        <li>Прогнать 24 eval-кейса минимум по три раза для каждой модели и собрать pass rate, latency, tokens, CPU/RAM/disk.</li>
+        <li>На целевой Windows снять размеры всех WSL <code>ext4.vhdx</code> до/после установки и после cleanup; доказать фактический источник роста и только затем выполнять ручное сжатие по runbook.</li>
+        <li>По измеренным порогам принять решение keep / limit / drop для 135M; один контрольный вопрос победителя не определяет.</li>
+        <li>Для уровней 7–9 нужны разрешённые интеграции, нагрузка/SLO, эксплуатационный владелец и реальные продуктовые KPI.</li>
+      </ul></article>
+    </div>
+    <div class="maturity-baseline"><strong>Зафиксированный baseline:</strong> v1.6.5 — C 135M invalid (2/3, finish=length, 41,0 сек), D Qwen 1.5B invalid (3/3, без evidence ID и с unsupported claims, 29,1 сек). v1.6.6 — C failed before inference: xgrammar отклонил uniqueItems. v1.6.7 — C сломал JSON/length; D дал правильную форму и F01–F06, но добавил неподтверждённый эффект. Эти запуски доказывают необходимость раздельных gate, а не победителя.</div>
+  </section>
+
+  <section class="maturity-layout">
+    <section class="panel maturity-pyramid-panel">
+      <div class="panelhead"><div><h2>Пирамида 1–9</h2><p>Ширина ступени — только визуальная иерархия, не процент готовности.</p></div></div>
+      <div class="maturity-pyramid" aria-label="Девять уровней зрелости Senior AI Agent Engineering">
+        <article class="level future level-9"><span>9</span><div><strong>Измеримый бизнес-эффект</strong><small>KPI, ownership, развитие продукта</small></div><b>будущее</b></article>
+        <article class="level demo level-8"><span>8</span><div><strong>Production-платформа</strong><small>нагрузка, SLO, K8s, мониторинг</small></div><b>demo</b></article>
+        <article class="level demo level-7"><span>7</span><div><strong>Интеграции и данные</strong><small>REST, gRPC, WS, Kafka, БД</small></div><b>контракты</b></article>
+        <article class="level demo level-6"><span>6</span><div><strong>Multi-agent orchestration</strong><small>LangGraph, async, fan-out/fan-in</small></div><b>demo</b></article>
+        <article class="level demo level-5"><span>5</span><div><strong>AI-агент</strong><small>tools, memory, RAG, policy</small></div><b>demo</b></article>
+        <article class="level hardening level-4"><span>4</span><div><strong>Eval и выбор модели</strong><small>качество, latency, tokens, стоимость</small></div><b>hardening</b></article>
+        <article class="level hardening level-3"><span>3</span><div><strong>Grounded-ответ</strong><small>контекст, evidence, JSON Schema</small></div><b>C/D v7 · ждёт прогона</b></article>
+        <article class="level validated level-2"><span>2</span><div><strong>Inference runtime</strong><small>vLLM / Ollama / LM Studio</small></div><b>validated</b></article>
+        <article class="level validated level-1"><span>1</span><div><strong>Готовая модель</strong><small>веса, tokenizer, лицензия</small></div><b>validated</b></article>
+      </div>
+    </section>
+
+    <section class="panel maturity-evidence-panel">
+      <div class="panelhead"><div><h2>Evidence и следующий критерий</h2><p>Статус повышается только после воспроизводимой проверки.</p></div></div>
+      <div class="maturity-level-table" role="table">
+        <div class="head" role="row"><b>Слой</b><b>Выполнено</b><b>Предстоит</b></div>
+        <div role="row"><strong>1–2 · основание</strong><span>SmolLM2/Qwen, vLLM/Ollama/LM Studio, strict endpoint, lifecycle и resource receipts.</span><span>Регрессионный smoke на чистой Windows и фиксированные версии runtime.</span></div>
+        <div role="row"><strong>3 · grounding</strong><span>C/D v7: стабильно перемешанные атомарные F-ID, один вызов, общий xgrammar-compatible bounded JSON Schema как внутренний transport, raw сохраняется в trace, UI показывает нормальный список; evidence_ids ограничены 1–3, Language gate отдельно проверяет русский текст.</span><span>Подтвердить на Windows принятие schema обоими runtime и валидный evidence-linked JSON.</span></div>
+        <div role="row"><strong>4 · eval</strong><span>24 независимых сценария, trace, latency/tokens, одинаковые C/D prompt и schema; baseline v1.6.5 зафиксирован как «оба invalid».</span><span>Не менее трёх реальных прогонов каждого кейса на C и D, resource telemetry, пороги качества и решение keep/limit/drop для 135M.</span></div>
+        <div role="row"><strong>5–6 · агенты</strong><span>Six-agent sales workflow, LangGraph/custom async, policy и audit trail.</span><span>Durable persistence, partial-failure drills и нагрузочные доказательства.</span></div>
+        <div role="row"><strong>7–8 · контур</strong><span>REST/gRPC/WS/Kafka adapters, Docker/K8s/OpenShift manifests и observability demo.</span><span>Подключение разрешённых систем, SLO, нагрузка, runbook, rollback и эксплуатационный владелец.</span></div>
+        <div role="row"><strong>9 · эффект</strong><span>Только синтетические KPI и методика измерения.</span><span>Реальный baseline/target/source/period, стоимость принятого ответа и подтверждённый эффект.</span></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel maturity-reference-panel">
+    <div class="panelhead">
+      <div><h2>Эталонное объяснение · 8 369 символов</h2><p>Канонический текст встроен слово в слово. В build-тесте проверяются нормализованная длина и SHA-256.</p></div>
+      <span id="maturityReferenceHash" class="status-badge optional">проверка</span>
+    </div>
+    <div id="maturityReferenceRendered" class="markdown-body maturity-reference-rendered">Загрузка эталона…</div>
+    <details class="maturity-source-details">
+      <summary>Показать исходный текст без рендеринга</summary>
+      <pre id="maturityReferenceText"></pre>
+    </details>
+  </section>
+</section>
+
+<section id="tab-command" class="tab">
+  <div class="cards">
+    <article><small>Core runtime</small><strong>Async Graph</strong><span>parallel fan-out/fan-in</span></article>
+    <article><small>Agents</small><strong>6</strong><span>research → verify</span></article>
+    <article><small>Protocols</small><strong>REST · WS · gRPC</strong><span>Kafka/Rabbit adapters</span></article>
+    <article><small>Deployment</small><strong>K8s/OpenShift</strong><span>HPA · PDB · OTel</span></article>
+  </div>
+  <div class="grid two">
+    <section class="panel">
+      <h2>Запуск end-to-end workflow</h2>
+      <label>Синтетический demo-аккаунт<select id="account"></select></label>
+      <p class="note">Это вымышленные сценарии из локального demo dataset. Они нужны только для проверки полного sales workflow и не являются реальными компаниями или территориями.</p>
+      <label>Цель<textarea id="goal">Подготовить executive brief, оценить возможности и предложить измеримый AI-пилот</textarea></label>
+      <div class="row">
+        <label>Стратегия<select id="strategy"><option value="parallel_reflection">Parallel + Reflection</option><option value="parallel">Parallel</option><option value="sequential">Sequential</option></select></label>
+        <label>Runtime<select id="runtime"><option value="custom_async">Custom asyncio</option><option value="langgraph">LangGraph (optional)</option></select></label>
+        <label>Скидка, %<input id="discount" type="number" value="8" min="0" max="30"></label>
+      </div>
+      <label>Idempotency key<input id="idempotency" value="demo-sales-run-001"></label>
+      <button class="primary" id="run">Запустить агентов</button>
+      <pre id="runResponse">Ожидание запуска…</pre>
+    </section>
+    <section class="panel">
+      <h2>Что проверяет стенд</h2>
+      <ul class="check"><li>Durable run и correlation ID</li><li>Параллельные async-агенты</li><li>Retry, timeout, circuit breaker, bulkhead</li><li>Tool allowlist и prompt-injection guard</li><li>Evidence, policy verdict и human approval</li><li>Event contracts, metrics и audit trail</li></ul>
+      <div id="statusBox" class="statusbox">Загрузка статуса…</div>
+    </section>
+  </div>
+</section>
+
+<section id="tab-trace" class="tab">
+  <section class="panel trace-panel">
+    <div class="panelhead trace-panel-head">
+      <div><h2>Live execution trace</h2><p>Новые запуски сверху. Видны время, запрос, реальный upstream, модель, fallback и структурный контракт.</p></div>
+      <div class="trace-quick-actions">
+        <button id="traceLastSuccessful" type="button">Последний успешный</button>
+        <button id="traceLastClient" type="button">Последний запрос из чата</button>
+        <button id="traceRefresh" type="button">Обновить историю</button>
+      </div>
+    </div>
+    <div class="trace-filters" aria-label="Фильтры истории запусков">
+      <label>Провайдер<select id="traceProviderFilter"><option value="">Все</option></select></label>
+      <label>Модель<select id="traceModelFilter"><option value="">Все</option></select></label>
+      <label>Fallback<select id="traceFallbackFilter"><option value="">Все</option><option value="no">Нет</option><option value="yes">Да</option></select></label>
+      <label>Контракт<select id="traceContractFilter"><option value="">Все</option><option value="valid">Valid</option><option value="invalid">Invalid</option><option value="unknown">Нет данных</option></select></label>
+      <label class="trace-reference-filter"><input id="traceReferenceOnly" type="checkbox"> Только ⭐ эталоны</label>
+      <span id="traceHistoryCount" class="trace-history-count">0 запусков</span>
+    </div>
+    <select id="runSelect" hidden aria-hidden="true"></select>
+    <div id="runHistoryMessage" class="trace-history-message" hidden></div>
+    <div id="runHistoryList" class="run-history-list" role="listbox" aria-label="История запусков"></div>
+    <div id="runState" class="runstate"></div>
+    <div id="timeline" class="timeline"></div>
+
+    <section id="conversationView" class="conversation-view lm-chat" hidden>
+      <header class="lm-chat-topbar">
+        <div class="lm-model-mark">✦</div>
+        <div class="lm-chat-title">
+          <strong id="chatSessionTitle">Enterprise Sales AI</strong>
+          <span id="chatRuntimeStatus">локальная модель · агентный workflow</span>
+        </div>
+        <button id="copyBrief" type="button">Скопировать ответ</button>
+      </header>
+      <div class="lm-chat-scroll">
+        <article class="chat-turn user-turn">
+          <div class="turn-avatar user-avatar">ВЫ</div>
+          <div class="turn-content">
+            <div class="turn-label">Пользователь</div>
+            <div id="questionText" class="chat-body user-bubble"></div>
+          </div>
+        </article>
+        <div id="agentRunSummary" class="agent-run-summary"></div>
+        <article class="chat-turn assistant-turn">
+          <div class="turn-avatar assistant-avatar">AI</div>
+          <div class="turn-content">
+            <div class="turn-label"><span>Enterprise Sales AI</span></div>
+            <div id="briefRendered" class="chat-body markdown-body assistant-output"></div>
+            <div id="generationMeta" class="generation-meta assistant-meta"></div>
+            <div id="resultWarnings" class="result-warnings inline-warning" hidden></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <details class="raw-details">
+      <summary>Показать технический JSON</summary>
+      <pre id="finalOutput">Выберите запуск.</pre>
+    </details>
+  </section>
+</section>
+<section id="tab-agents" class="tab"><div id="agentCards" class="agentgrid"></div></section>
+<section id="tab-integrations" class="tab"><section class="panel"><div class="panelhead"><div><h2>Integration readiness</h2><p>Доступность Python-адаптеров в текущем runtime.</p></div><button id="openAutomation">Открыть one-click setup</button></div><div id="integrationTable"></div><p class="note">Core работает без внешних пакетов. Вкладка 09 устанавливает зависимости, запускает Docker и выполняет E2E-проверки кнопками.</p></section></section>
+<section id="tab-prompts" class="tab"><div class="grid two"><section class="panel"><h2>Prompt Registry</h2><pre id="prompts"></pre></section><section class="panel"><h2>Policy Registry</h2><pre id="policies"></pre></section></div></section>
+<section id="tab-eval" class="tab"><section class="panel"><div class="panelhead"><div><h2>A/B benchmark</h2><p>Sequential vs Parallel vs Parallel + Reflection</p></div><button class="primary" id="benchmark">Запустить benchmark</button></div><pre id="benchmarkOutput">Benchmark ещё не запускался.</pre></section></section>
+<section id="tab-observability" class="tab"><section class="panel"><div class="panelhead"><h2>Runtime metrics</h2><button id="metricsRefresh">Обновить</button></div><pre id="metrics"></pre><a href="/metrics" target="_blank" rel="noopener">Prometheus endpoint ↗</a></section></section>
+<section id="tab-architecture" class="tab"><section class="panel"><h2>Production architecture</h2><div class="arch"><span>Channels<br>REST · WS · gRPC</span><b>→</b><span>API Gateway<br>auth · idempotency</span><b>→</b><span>Orchestrator<br>LangGraph/custom</span><b>→</b><span>Agent Pool<br>async bulkheads</span><b>→</b><span>Tools & RAG<br>CRM · KB · pricing</span></div><div class="arch lower"><span>Kafka / RabbitMQ</span><span>PostgreSQL / Redis</span><span>OpenTelemetry / Jaeger</span><span>Kubernetes / OpenShift</span></div><pre>deploy/k8s · contracts/openapi · contracts/proto · contracts/asyncapi · deploy/observability</pre></section></section>
+
+<section id="tab-automation" class="tab">
+  <section class="panel hero-panel">
+    <div><p class="eyebrow">NO COMMAND LINE REQUIRED</p><h2>One-click Setup & Validation</h2><p>Полная установка с нуля доступна одной кнопкой в Client Workspace. Здесь остаются инженерная диагностика и ручное управление.</p></div>
+    <button id="controlRefresh">Обновить статусы</button>
+  </section>
+  <section class="panel full-bootstrap-engineer">
+    <div><h2>Полный автомат с нуля</h2><p>Тот же resumable pipeline: Python → WSL2 → memory-safe vLLM → доступный GPU/remote AI → Gateway → агенты → проверки.</p></div>
+    <button class="primary" id="fullBootstrapEngineer">Установить и запустить всё</button>
+  </section>
+
+  <div class="stage-grid">
+    <section class="panel stage-card" data-stage="1">
+      <div class="stage-head"><span class="stage-number">1</span><div><h2>Доступно прямо сейчас</h2><p>Integrations, benchmark, metrics, tests, load и resilience.</p></div><span id="stage1Badge" class="status-badge unknown">checking</span></div>
+      <div class="button-grid">
+        <button class="primary" id="runCurrentChecks">Проверить всё текущее</button>
+        <button id="runUnitTests">Unit + integration tests</button>
+        <button id="runFailureDrill">Retry / circuit breaker drill</button>
+      </div>
+      <div class="inline-controls"><label>Запросов<input id="loadRequests" type="number" value="60" min="1" max="500"></label><label>Параллельность<input id="loadConcurrency" type="number" value="12" min="1" max="100"></label><button id="runLoadTest">Запустить load test</button></div>
+      <pre id="stage1Summary">Ожидание проверки…</pre>
+    </section>
+
+    <section class="panel stage-card" data-stage="2">
+      <div class="stage-head"><span class="stage-number">2</span><div><h2>Настоящий LangGraph</h2><p>Установка в Python текущего приложения и реальный StateGraph E2E.</p></div><span id="stage2Badge" class="status-badge unknown">checking</span></div>
+      <div class="button-grid">
+        <button class="primary" id="installLangGraph">Установить LangGraph</button>
+        <button id="installEnterpriseDeps">Установить все enterprise-пакеты</button>
+        <button id="runLangGraphE2E">Запустить LangGraph E2E</button>
+      </div>
+      <pre id="langgraphSummary">Проверка доступности…</pre>
+    </section>
+
+    <section class="panel stage-card wide" data-stage="3">
+      <div class="stage-head"><span class="stage-number">3</span><div><h2>Полный enterprise-контур</h2><p>Docker Compose: app, PostgreSQL, Redis, Redpanda/Kafka, RabbitMQ, workers, gRPC, Jaeger, Prometheus и Grafana.</p></div><span id="stage3Badge" class="status-badge unknown">checking</span></div>
+      <div class="button-grid enterprise-buttons">
+        <button id="checkDocker">Проверить Docker</button>
+        <button class="primary" id="startEnterprise">Запустить весь контур</button>
+        <button id="runEnterpriseE2E">Enterprise E2E</button>
+        <button class="danger" id="stopEnterprise">Остановить контур</button>
+      </div>
+      <div id="enterpriseServices" class="service-grid"></div>
+      <div id="enterpriseLinks" class="link-grid"></div>
+      <p class="note">Локальный UI остаётся на 8144, Docker enterprise app запускается отдельно на 8244 — конфликта портов нет.</p>
+    </section>
+
+    <section class="panel stage-card wide" data-stage="4">
+      <div class="stage-head"><span class="stage-number">4</span><div><h2>Настоящий LLM-адаптер</h2><p>Поиск локальных OpenAI-compatible серверов, строгий protocol test и активация без перезапуска.</p></div><span id="stage4Badge" class="status-badge unknown">checking</span></div>
+      <div class="llm-grid">
+        <label>Base URL<input id="llmBaseUrl" value="http://127.0.0.1:11434/v1" autocomplete="off"></label>
+        <label>Model<input id="llmModel" placeholder="например, qwen2.5:3b" autocomplete="off"></label>
+        <label>API key<input id="llmApiKey" type="password" placeholder="для локального сервера может быть пустым" autocomplete="new-password"></label>
+        <label>Timeout, сек<input id="llmTimeout" type="number" value="300" min="1" max="900"></label>
+      </div>
+      <div class="button-grid">
+        <button id="discoverLLM">Найти локальные LLM</button>
+        <button id="testLLM">Только проверить</button>
+        <button class="primary" id="activateLLM">Проверить и активировать</button>
+        <button id="resetLLM">Вернуть deterministic</button>
+      </div>
+      <pre id="llmSummary">API-ключ не сохраняется в Git или на диск и не возвращается в статусе.</pre>
+
+      <div class="gateway-lab">
+        <div class="gateway-head">
+          <div><h3>Local AI Gateway :8080</h3><p>OpenAI-compatible proxy без собственного инференса: Local vLLM CPU, Ollama, LM Studio и удалённый vLLM/TGI с failover.</p></div>
+          <span id="gatewayBadge" class="status-badge unknown">stopped</span>
+        </div>
+        <div class="gateway-grid">
+          <label>Gateway model alias<input id="gatewayModelAlias" value="sales-local" autocomplete="off"></label>
+          <label>Gateway API key<input id="gatewayApiKey" value="gateway-local" type="password" autocomplete="new-password"></label>
+          <label>Gateway port<input id="gatewayPort" value="8080" type="number" min="1024" max="65535"></label>
+          <label>Приоритет<select id="gatewayPriority"><option value="auto" selected>Auto: Ollama → LM Studio → Remote → Local vLLM CPU</option><option value="vllm_cpu">Local vLLM CPU → Ollama → LM Studio → Remote</option><option value="ollama">Ollama → LM Studio → Remote → Local vLLM CPU</option><option value="lmstudio">LM Studio → Ollama → Remote → Local vLLM CPU</option><option value="remote">Remote vLLM/TGI → Ollama → LM Studio → Local vLLM CPU</option></select></label>
+          <label>Ollama model<input id="gatewayOllamaModel" value="qwen2.5:1.5b" autocomplete="off"></label>
+          <label>LM Studio model<input id="gatewayLmStudioModel" value="qwen2.5-1.5b-instruct" autocomplete="off"></label>
+          <label>Local vLLM CPU model<input id="vllmCpuGatewayModel" value="HuggingFaceTB/SmolLM2-135M-Instruct" autocomplete="off"></label>
+          <label>Local vLLM CPU API key<input id="vllmCpuGatewayApiKey" value="vllm-local" type="password" autocomplete="new-password"></label>
+          <label>Remote vLLM/TGI Base URL<input id="remoteBaseUrl" placeholder="https://gpu-server.example.com/v1" autocomplete="off"></label>
+          <label>Remote model<input id="remoteModel" placeholder="Qwen/Qwen2.5-7B-Instruct" autocomplete="off"></label>
+          <label>Remote API key<input id="remoteApiKey" type="password" placeholder="ключ удалённого gateway" autocomplete="new-password"></label>
+        </div>
+        <div class="vllm-cpu-lab">
+          <div class="gateway-head">
+            <div><h3>Настоящий Local vLLM — CPU only через WSL2</h3><p>Устанавливает официальный x86 CPU wheel, запускает OpenAI-compatible server на :8000 и подключает его первым upstream к Gateway :8080. Iris Xe и другие GPU не используются.</p></div>
+            <span id="vllmCpuBadge" class="status-badge unknown">checking</span>
+          </div>
+          <div class="gateway-grid">
+            <label>WSL distribution<input id="vllmCpuDistro" placeholder="auto: Ubuntu" autocomplete="off"></label>
+            <label>Профиль памяти<select id="vllmCpuProfile"><option value="low_ram" selected>Low RAM 8 GB — SmolLM2 135M</option><option value="qwen">Qwen 2.5 0.5B — требуется больше RAM</option><option value="custom">Custom</option></select></label>
+            <label>Model<input id="vllmCpuModel" value="HuggingFaceTB/SmolLM2-135M-Instruct" autocomplete="off"></label>
+            <label>vLLM port<input id="vllmCpuPort" value="8000" type="number" min="1024" max="65535"></label>
+            <label>vLLM API key<input id="vllmCpuApiKey" value="vllm-local" type="password" autocomplete="new-password"></label>
+            <label>Max model length<input id="vllmCpuMaxLen" value="2048" type="number" min="256" max="32768" step="1"></label>
+            <label>KV cache, GiB (целое)<input id="vllmCpuKvCache" value="1" type="number" min="1" max="64" step="1"></label>
+          </div>
+          <div class="button-grid gateway-buttons">
+            <button id="vllmCpuCheck">Проверить WSL2 / vLLM CPU</button>
+            <button id="vllmCpuInstallWsl">Установить WSL2 (Admin)</button>
+            <button class="primary runtime-action-button" id="vllmCpuSetup" type="button"><span id="vllmCpuSetupLabel">Автопроверка vLLM…</span><small id="vllmCpuSetupStamp">ещё не проверено</small></button>
+            <button class="danger" id="vllmCpuStop">Остановить vLLM CPU</button>
+          </div>
+          <p class="note"><strong>v1.7.1: при старте новой сборки ничего нажимать заранее не нужно.</strong> Если Local vLLM остановлен, его можно запустить прямо из карточки «Выбор AI»: процент и текущий этап показываются там же, поэтому вкладку One-click Setup открывать не требуется. Платформа сама проверяет живые endpoint, автоматически переподключает уже работающие AI к Gateway и ставит дату/время проверки прямо в карточках. Если vLLM READY — кнопка блокируется как «переустанавливать не нужно». Если runtime/model сохранены, но сервер остановлен — кнопка сообщает «нужно только запустить». Только при подтверждённой неполной/повреждённой установке она показывает «нужно восстановить / переустановить». Профиль Low RAM использует SmolLM2 135M, контекст 2048 и KV cache 1 GiB. Красная кнопка «Остановить всё» намеренно освобождает память, поэтому после неё следующий запуск будет холодным.</p>
+          <pre id="vllmCpuSummary">Проверяю локальный vLLM CPU…</pre>
+        </div>
+
+        <div class="one-click-gateway-action">
+          <button class="primary" id="autoGatewaySetup">Настроить Gateway и активировать LLM одной кнопкой</button>
+          <p>Автоматически найдёт Local vLLM CPU, Ollama/LM Studio и remote vLLM/TGI, поднимет :8080 и переключит проект на gateway.</p>
+        </div>
+        <details class="gateway-manual-actions">
+          <summary>Ручная настройка и диагностика</summary>
+        <div class="button-grid gateway-buttons">
+          <button id="testRemoteLLM">Проверить remote vLLM/TGI</button>
+          <button id="activateRemoteLLM">Активировать remote напрямую</button>
+          <button class="primary" id="startGateway">Запустить Gateway 8080</button>
+          <button id="activateGateway">Активировать через Gateway</button>
+          <button class="danger" id="stopGateway">Остановить Gateway</button>
+        </div>
+        </details>
+        <p class="note">Gateway работает только как маршрутизатор. Модель может считать локально в отдельном vLLM CPU-процессе через WSL2, на GPU в Ollama/LM Studio или на удалённом vLLM/TGI-сервере. Режим Local vLLM CPU явно помечается как cpu_only и не использует GPU.</p>
+        <pre id="gatewaySummary">Gateway остановлен.</pre>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel job-panel">
+    <div class="panelhead"><div><h2>Фоновые операции</h2><p>Можно оставаться на странице: статус и лог обновляются автоматически.</p></div><div class="job-actions"><select id="jobSelect"><option value="">Заданий пока нет</option></select><button id="cancelJob" class="danger">Отменить</button></div></div>
+    <div id="jobTimeMeta" class="job-time-meta">Дата и время появятся после запуска операции.</div>
+    <div class="job-status-row"><span id="jobStatus" class="status-badge unknown">idle</span><strong id="jobMessage">Выберите или запустите операцию.</strong><span id="jobProgressText">0%</span></div>
+    <div class="progress-track"><div id="jobProgress" class="progress-value"></div></div>
+    <div class="grid two job-output-grid"><div><h3>Live log</h3><pre id="jobLog" class="job-log">Лог появится после запуска операции.</pre></div><div><h3>Structured result</h3><pre id="jobResult">Результат появится после завершения.</pre></div></div>
+  </section>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

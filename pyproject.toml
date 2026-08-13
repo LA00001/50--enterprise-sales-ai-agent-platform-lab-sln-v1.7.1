@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-sales-ai-agent-platform-lab"
+version = "1.7.1"
+description = "Production-style multi-agent platform lab for enterprise sales"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "LA00001" }]
+dependencies = []
+
+[project.optional-dependencies]
+enterprise = [
+  "fastapi>=0.115", "uvicorn>=0.30", "langgraph>=0.6", "langchain-core>=0.3",
+  "aiokafka>=0.12", "aio-pika>=9.4", "grpcio>=1.70", "grpcio-tools>=1.70",
+  "opentelemetry-api>=1.30", "opentelemetry-sdk>=1.30", "opentelemetry-exporter-otlp>=1.30",
+  "psycopg[binary]>=3.2", "psycopg-pool>=3.2", "redis>=5.2", "taskiq>=0.11", "taskiq-aio-pika>=0.4",
+]
+dev = ["pytest>=8", "ruff>=0.9", "mypy>=1.14"]
+
+[project.scripts]
+enterprise-sales-agent-lab = "enterprise_sales_ai_lab.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 140
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]

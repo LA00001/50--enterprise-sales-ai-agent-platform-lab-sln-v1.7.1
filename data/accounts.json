@@ -1,0 +1,58 @@
+[
+  {
+    "account_id": "acc-001",
+    "name": "Северная Металлургия",
+    "industry": "металлургия",
+    "revenue_bn_rub": 145,
+    "employees": 12000,
+    "digital_maturity": 0.68,
+    "relationship_tier": "largest",
+    "pain_points": [
+      "оборотный капитал",
+      "прогнозирование спроса",
+      "автоматизация закупок"
+    ]
+  },
+  {
+    "account_id": "acc-002",
+    "name": "ТрансЛогистика Групп",
+    "industry": "транспорт и логистика",
+    "revenue_bn_rub": 82,
+    "employees": 7600,
+    "digital_maturity": 0.74,
+    "relationship_tier": "large",
+    "pain_points": [
+      "управление ликвидностью",
+      "маршрутизация",
+      "международные расчёты"
+    ]
+  },
+  {
+    "account_id": "acc-003",
+    "name": "АгроСоюз Холдинг",
+    "industry": "агропромышленность",
+    "revenue_bn_rub": 61,
+    "employees": 5400,
+    "digital_maturity": 0.52,
+    "relationship_tier": "large",
+    "pain_points": [
+      "сезонное финансирование",
+      "страхование рисков",
+      "казначейство"
+    ]
+  },
+  {
+    "account_id": "acc-004",
+    "name": "Региональная Ритейл Сеть",
+    "industry": "ритейл",
+    "revenue_bn_rub": 97,
+    "employees": 18000,
+    "digital_maturity": 0.81,
+    "relationship_tier": "largest",
+    "pain_points": [
+      "персонализация",
+      "эквайринг",
+      "логистика"
+    ]
+  }
+]

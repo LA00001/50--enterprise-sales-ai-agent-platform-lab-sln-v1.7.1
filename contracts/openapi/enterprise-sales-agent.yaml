@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info: {title: Enterprise Sales AI Agent API, version: 1.6.8}
+paths:
+  /api/runs:
+    post:
+      operationId: submitRun
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/RunRequest'}}}}
+      responses: {'202': {description: Accepted}, '400': {description: Invalid request or blocked input}}
+  /api/runs/{runId}:
+    get:
+      operationId: getRun
+      parameters: [{name: runId, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Run}, '404': {description: Not found}}
+  /api/runs/{runId}/stream:
+    get: {operationId: streamRun, responses: {'200': {description: Server-Sent Events stream}}}
+components:
+  schemas:
+    RunRequest:
+      type: object
+      required: [account_id, goal]
+      properties:
+        account_id: {type: string}
+        goal: {type: string}
+        strategy: {enum: [sequential, parallel, parallel_reflection]}
+        runtime: {enum: [custom_async, langgraph]}
+        idempotency_key: {type: string}
+        max_discount_pct: {type: number, minimum: 0, maximum: 100}
+        workflow_mode: {enum: [auto, full_sales_workflow], default: auto}
+        experiment_variant: {enum: ['', A, B, C, D], default: ''}
+        d_provider: {enum: [ollama, lmstudio], default: ollama}

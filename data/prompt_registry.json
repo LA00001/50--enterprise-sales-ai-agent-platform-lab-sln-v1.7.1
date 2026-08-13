@@ -1,0 +1,41 @@
+{
+  "registry_version": "1.0",
+  "active": {
+    "research": "research-v3",
+    "scoring": "scoring-v2",
+    "proposal": "proposal-v4",
+    "verifier": "verifier-v3"
+  },
+  "prompts": [
+    {
+      "id": "research-v3",
+      "role": "Account Research Agent",
+      "techniques": [
+        "structured output",
+        "RAG",
+        "source attribution"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "proposal-v4",
+      "role": "Proposal Composer",
+      "techniques": [
+        "few-shot",
+        "policy constraints",
+        "evidence slots"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "verifier-v3",
+      "role": "Risk Guard",
+      "techniques": [
+        "self-reflection",
+        "claim verification",
+        "tool allowlist"
+      ],
+      "status": "active"
+    }
+  ]
+}

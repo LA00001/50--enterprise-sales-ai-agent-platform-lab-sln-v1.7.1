@@ -1,0 +1,85 @@
+{
+  "version": "1.3.2",
+  "validation_date": "2026-08-07",
+  "tests": {
+    "discovered": 36,
+    "passed": 35,
+    "skipped": 1,
+    "failed": 0
+  },
+  "python_compileall": "PASS",
+  "javascript_syntax": "PASS",
+  "release_validation": "PASS",
+  "benchmark": {
+    "cases": 4,
+    "parallelism_gain": 2.414
+  },
+  "load_test": {
+    "disclaimer": "Synthetic local end-to-end workflow test; not a production SLA or multi-region benchmark.",
+    "requests": 60,
+    "concurrency": 12,
+    "completed": 60,
+    "failed": 0,
+    "completion_rate": 1.0,
+    "wall_seconds": 1.206,
+    "throughput_workflows_per_second": 49.759,
+    "latency_ms": {
+      "mean": 228.87,
+      "median": 174.405,
+      "p95": 288.958,
+      "p99": 1201.714,
+      "max": 1204.319
+    },
+    "failed_samples": []
+  },
+  "failure_drill": {
+    "disclaimer": "Deterministic resilience drill, not a production incident.",
+    "retry_result": {
+      "status": "recovered"
+    },
+    "retries": 2,
+    "circuit_open_after_threshold": true
+  },
+  "real_llm_regression": {
+    "version": "1.3.2",
+    "validation": "OpenAI-compatible full workflow regression",
+    "endpoint": "local in-process HTTP fixture used by tests/test_real_llm_e2e.py",
+    "provider": "openai_compatible",
+    "model": "qwen-test",
+    "llm_calls": 2,
+    "llm_fallback_count": 0,
+    "fallback_used": false,
+    "format_valid": true,
+    "structured_normalization": {
+      "inline_colon_headings": true,
+      "markdown_heading_wrappers": true,
+      "aliases": {
+        "Пилот": "Предлагаемый пилот",
+        "KPI": "Измеримые KPI",
+        "Цель:": "Цель"
+      },
+      "canonical_order_rebuild": true,
+      "tail_markdown_cleanup": true,
+      "trusted_context_fill_audited": true,
+      "empty_sections_rejected": true
+    },
+    "ui": "LM Studio-inspired single conversation surface",
+    "result": "PASS",
+    "limitation": "Controlled local endpoint; target LM Studio/Ollama must be re-tested."
+  },
+  "output_contract": {
+    "alias_normalization": "PASS",
+    "markdown_and_colon_headings": "PASS",
+    "canonical_section_order": "PASS",
+    "tail_noise_cleanup": "PASS",
+    "trusted_context_fill_audit": "PASS",
+    "empty_section_rejection": "PASS",
+    "required_finish_reason": "stop"
+  },
+  "conversation_ui": "PASS",
+  "not_executed": [
+    "Docker enterprise profile",
+    "user LM Studio/Ollama endpoint",
+    "native Windows launcher compilation"
+  ]
+}

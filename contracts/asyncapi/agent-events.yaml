@@ -1,0 +1,19 @@
+asyncapi: 3.0.0
+info: {title: Enterprise Sales Agent Events, version: 1.5.3}
+channels:
+  sales.agent.events:
+    address: sales.agent.events
+    messages:
+      AgentEvent:
+        payload:
+          type: object
+          required: [event_id, run_id, event_type, source, timestamp]
+          properties:
+            event_id: {type: string}
+            run_id: {type: string}
+            event_type: {type: string}
+            source: {type: string}
+            timestamp: {type: string, format: date-time}
+            payload: {type: object}
+operations:
+  publishAgentEvent: {action: send, channel: {$ref: '#/channels/sales.agent.events'}}

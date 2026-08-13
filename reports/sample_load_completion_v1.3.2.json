@@ -1,0 +1,18 @@
+{
+  "disclaimer": "Synthetic local end-to-end workflow test; not a production SLA or multi-region benchmark.",
+  "requests": 60,
+  "concurrency": 12,
+  "completed": 60,
+  "failed": 0,
+  "completion_rate": 1.0,
+  "wall_seconds": 1.206,
+  "throughput_workflows_per_second": 49.759,
+  "latency_ms": {
+    "mean": 228.87,
+    "median": 174.405,
+    "p95": 288.958,
+    "p99": 1201.714,
+    "max": 1204.319
+  },
+  "failed_samples": []
+}

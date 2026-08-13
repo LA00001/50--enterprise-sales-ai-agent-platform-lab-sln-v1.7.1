@@ -1,0 +1,4 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata: {name: enterprise-sales-agent, namespace: enterprise-ai-agents}
+spec: {to: {kind: Service, name: enterprise-sales-agent}, tls: {termination: edge, insecureEdgeTerminationPolicy: Redirect}}

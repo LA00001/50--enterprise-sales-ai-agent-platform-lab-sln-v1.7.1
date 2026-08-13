@@ -1,0 +1,32 @@
+{
+  "title": "Enterprise Sales AI Agents",
+  "panels": [
+    {
+      "title": "Run rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sales_agent_runs_total"
+        }
+      ]
+    },
+    {
+      "title": "Run latency p95",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sales_agent_run_latency_ms_p95"
+        }
+      ]
+    },
+    {
+      "title": "Step latency",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sales_agent_step_latency_ms_mean"
+        }
+      ]
+    }
+  ]
+}

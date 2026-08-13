@@ -1,0 +1,31 @@
+{
+  "version": "1.5.0",
+  "date": "2026-08-07",
+  "automated_suite": {
+    "discovered": 42,
+    "passed": 41,
+    "skipped_optional": 1,
+    "failed": 0
+  },
+  "one_button_gateway": {
+    "endpoint": "/api/control/gateway/auto",
+    "discovers_running_local_servers": true,
+    "accepts_optional_remote_vllm_tgi": true,
+    "starts_gateway": true,
+    "strict_chat_probe": true,
+    "activates_runtime": true,
+    "inference_policy": "proxy_only_no_cpu_model_process"
+  },
+  "gateway_e2e": {
+    "llm_calls": 2,
+    "fallback_used": false,
+    "llm_format_valid": true
+  },
+  "load_test": {
+    "requests": 60,
+    "concurrency": 12,
+    "completed": 60,
+    "failed": 0
+  },
+  "boundary": "Controlled OpenAI-compatible upstream validates orchestration and routing. External paid GPU endpoint provisioning remains an operator/cloud-provider action."
+}

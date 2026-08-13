@@ -1,0 +1,42 @@
+{
+  "version": "1.5.3",
+  "date": "2026-08-09",
+  "automated_suite": {
+    "discovered": 54,
+    "passed": 53,
+    "skipped_optional": 1,
+    "failed": 0
+  },
+  "memory_safe_vllm": {
+    "preflight_before_start": true,
+    "process_group_tracking": true,
+    "orphan_cleanup": true,
+    "low_memory_can_skip_cpu_backend": true
+  },
+  "one_button_gateway": {
+    "endpoint": "/api/control/gateway/auto",
+    "auto_order": [
+      "Ollama",
+      "LM Studio",
+      "Remote vLLM/TGI",
+      "Local vLLM CPU"
+    ],
+    "starts_gateway": true,
+    "strict_chat_probe": true,
+    "activates_runtime": true
+  },
+  "client_workspace": {
+    "animated_steps": true,
+    "provider_selector": true,
+    "failover_preserved": true,
+    "resumable": true
+  },
+  "boundary": "Controlled tests validate orchestration, routing and UI contracts. Windows/WSL/GPU hardware E2E remains target-machine validation.",
+  "low_ram_profile": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "max_model_len": 512,
+    "kv_cache_gib": 1,
+    "kv_cache_constraint": "positive_integer_gib",
+    "qwen_profile_optional": true
+  }
+}

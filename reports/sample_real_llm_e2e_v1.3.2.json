@@ -1,0 +1,27 @@
+{
+  "version": "1.3.2",
+  "validation": "OpenAI-compatible full workflow regression",
+  "endpoint": "local in-process HTTP fixture used by tests/test_real_llm_e2e.py",
+  "provider": "openai_compatible",
+  "model": "qwen-test",
+  "llm_calls": 2,
+  "llm_fallback_count": 0,
+  "fallback_used": false,
+  "format_valid": true,
+  "structured_normalization": {
+    "inline_colon_headings": true,
+    "markdown_heading_wrappers": true,
+    "aliases": {
+      "Пилот": "Предлагаемый пилот",
+      "KPI": "Измеримые KPI",
+      "Цель:": "Цель"
+    },
+    "canonical_order_rebuild": true,
+    "tail_markdown_cleanup": true,
+    "trusted_context_fill_audited": true,
+    "empty_sections_rejected": true
+  },
+  "ui": "LM Studio-inspired single conversation surface",
+  "result": "PASS",
+  "limitation": "Controlled local endpoint; target LM Studio/Ollama must be re-tested."
+}

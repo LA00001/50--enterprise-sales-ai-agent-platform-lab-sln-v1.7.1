@@ -1,0 +1,30 @@
+{
+  "version": "sales-policy-v3",
+  "rules": [
+    {
+      "id": "P-001",
+      "name": "Human approval for material commitments",
+      "severity": "high"
+    },
+    {
+      "id": "P-002",
+      "name": "Discount above 10% requires approval",
+      "severity": "high"
+    },
+    {
+      "id": "P-003",
+      "name": "No secrets or direct identifiers in prompts",
+      "severity": "critical"
+    },
+    {
+      "id": "P-004",
+      "name": "Every material claim requires evidence",
+      "severity": "medium"
+    },
+    {
+      "id": "P-005",
+      "name": "Tool calls are allowlisted and audited",
+      "severity": "high"
+    }
+  ]
+}

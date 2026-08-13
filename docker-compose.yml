@@ -1,0 +1,159 @@
+x-agent-environment: &agent-environment
+  RUN_STORE_BACKEND: postgresql
+  POSTGRES_DSN: postgresql://agent:agent@postgres:5432/agentlab
+  EVENT_BUS_BACKEND: kafka
+  KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq/
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+  LLM_PROVIDER: deterministic
+  PYTHONUNBUFFERED: "1"
+
+services:
+  app:
+    build:
+      context: .
+      args: {INSTALL_ENTERPRISE: "1"}
+    ports: ["${ENTERPRISE_APP_PORT:-8244}:8144"]
+    environment: *agent-environment
+    depends_on:
+      redpanda: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8144/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+  grpc:
+    build:
+      context: .
+      args: {INSTALL_ENTERPRISE: "1"}
+    command: ["python", "-m", "services.grpc_service"]
+    environment: *agent-environment
+    ports: ["50051:50051"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+    restart: unless-stopped
+    profiles: ["enterprise"]
+
+  kafka-worker:
+    build:
+      context: .
+      args: {INSTALL_ENTERPRISE: "1"}
+    command: ["python", "-m", "services.kafka_worker"]
+    environment: *agent-environment
+    depends_on:
+      redpanda: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+    profiles: ["enterprise"]
+
+  rabbit-worker:
+    build:
+      context: .
+      args: {INSTALL_ENTERPRISE: "1"}
+    command: ["python", "-m", "services.rabbitmq_worker"]
+    environment: *agent-environment
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+    restart: unless-stopped
+    profiles: ["enterprise"]
+
+  taskiq-worker:
+    build:
+      context: .
+      args: {INSTALL_ENTERPRISE: "1"}
+    command: ["taskiq", "worker", "services.taskiq_worker:broker", "--workers", "1", "--max-async-tasks", "8"]
+    environment: *agent-environment
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+    restart: unless-stopped
+    profiles: ["enterprise"]
+
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: agent, POSTGRES_PASSWORD: agent, POSTGRES_DB: agentlab}
+    ports: ["5444:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/postgres/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agentlab"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6389:6379"]
+    volumes: ["redis_data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redpanda:
+    image: redpandadata/redpanda:v24.3.5
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp
+      - "1"
+      - --memory
+      - 512M
+      - --reserve-memory
+      - 0M
+      - --node-id
+      - "0"
+      - --check=false
+      - --kafka-addr
+      - internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092,external://127.0.0.1:9094
+    ports: ["9094:19092"]
+    volumes: ["redpanda_data:/var/lib/redpanda/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health --brokers=localhost:9092"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672"]
+    volumes: ["rabbitmq_data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.65.0
+    ports: ["16686:16686", "4317:4317"]
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    ports: ["9090:9090"]
+    volumes: ["./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+
+  grafana:
+    image: grafana/grafana:11.5.3
+    ports: ["3000:3000"]
+    volumes: ["grafana_data:/var/lib/grafana"]
+
+volumes:
+  postgres_data:
+  redis_data:
+  redpanda_data:
+  rabbitmq_data:
+  grafana_data:

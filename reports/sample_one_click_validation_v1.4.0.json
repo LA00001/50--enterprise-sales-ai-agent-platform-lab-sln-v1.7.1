@@ -1,0 +1,77 @@
+{
+  "version": "1.4.0",
+  "generated_at": "2026-08-07",
+  "test_suite": {
+    "total": 41,
+    "passed": 40,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "optional LangGraph package not installed in isolated build environment"
+  },
+  "compile": {
+    "python_compileall": true,
+    "javascript_syntax": true,
+    "release_validation": true
+  },
+  "benchmark": {
+    "cases": 4,
+    "parallelism_gain": 2.543,
+    "strategies": {
+      "sequential": {
+        "task_success_rate": 1.0,
+        "approval_accuracy": 1.0,
+        "tool_accuracy": 1.0,
+        "mean_latency_ms": 66.72557950000169,
+        "p95_latency_ms": 75.53558889999863
+      },
+      "parallel": {
+        "task_success_rate": 1.0,
+        "approval_accuracy": 1.0,
+        "tool_accuracy": 1.0,
+        "mean_latency_ms": 26.242158499997004,
+        "p95_latency_ms": 26.458374950010466
+      },
+      "parallel_reflection": {
+        "task_success_rate": 1.0,
+        "approval_accuracy": 1.0,
+        "tool_accuracy": 1.0,
+        "mean_latency_ms": 28.22032275001618,
+        "p95_latency_ms": 32.20479995000005
+      }
+    }
+  },
+  "load_test": {
+    "disclaimer": "Synthetic local end-to-end workflow test; not a production SLA or multi-region benchmark.",
+    "requests": 60,
+    "concurrency": 12,
+    "completed": 60,
+    "failed": 0,
+    "completion_rate": 1.0,
+    "wall_seconds": 1.826,
+    "throughput_workflows_per_second": 32.865,
+    "latency_ms": {
+      "mean": 341.48,
+      "median": 295.627,
+      "p95": 588.728,
+      "p99": 600.532,
+      "max": 601.346
+    },
+    "failed_samples": []
+  },
+  "failure_drill": {
+    "disclaimer": "Deterministic resilience drill, not a production incident.",
+    "retry_result": {
+      "status": "recovered"
+    },
+    "retries": 2,
+    "circuit_open_after_threshold": true
+  },
+  "local_gateway": {
+    "proxy_only": true,
+    "two_calls_routed": true,
+    "alias_rewritten": true,
+    "fallback_used": false,
+    "format_valid": true,
+    "disclaimer": "Controlled OpenAI-compatible upstream validates routing semantics; this is not evidence of a real external GPU server or production SLA."
+  }
+}

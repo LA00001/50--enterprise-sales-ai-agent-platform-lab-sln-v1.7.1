@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - run: python -m compileall -q src tests services scripts
+      - run: python scripts/validate_release.py
+  enterprise-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install grpcio grpcio-tools langgraph langchain-core ruff
+      - run: PYTHONPATH=src python scripts/generate_grpc.py
+      - run: PYTHONPATH=src python -m unittest tests.test_langgraph_optional -v
+      - run: python -m compileall -q services/generated
+      - run: ruff check src tests services scripts

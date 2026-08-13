@@ -1,0 +1,123 @@
+{
+  "version": "1.5.0",
+  "operation": "full_bootstrap",
+  "resumable": true,
+  "steps": [
+    {
+      "id": "preflight",
+      "label": "Windows/Python/API/disk",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "python",
+      "label": "Enterprise Python and LangGraph",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "wsl",
+      "label": "WSL2 and Ubuntu",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "vllm",
+      "label": "vLLM runtime and model",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "gateway",
+      "label": "Local Gateway",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "agent_e2e",
+      "label": "Agent workflow",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "validation",
+      "label": "Tests/benchmark/resilience",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Optional Docker",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "Client chat",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "paused",
+        "skipped",
+        "failed"
+      ]
+    }
+  ],
+  "success_contract": {
+    "provider": "openai_compatible",
+    "model": "sales-local",
+    "gateway_running": true,
+    "fallback_used": false,
+    "finish_reason": "stop",
+    "format_contract_valid": true
+  }
+}

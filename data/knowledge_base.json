@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kb-001",
+    "title": "Enterprise discovery playbook",
+    "text": "Discovery для крупного бизнеса фиксирует бизнес-цель, измеримый эффект, владельца решения, ограничения, текущие процессы и критерии пилота. Следующий шаг должен иметь дату, ответственного и evidence."
+  },
+  {
+    "id": "kb-002",
+    "title": "Next Best Action policy",
+    "text": "Next Best Action ранжирует действия по ожидаемому эффекту, вероятности успеха, срочности, риску и стоимости контакта. Материальные обязательства требуют подтверждения менеджером."
+  },
+  {
+    "id": "kb-003",
+    "title": "Agent production reliability",
+    "text": "Промышленный агент использует idempotency keys, timeout, retry with backoff, circuit breaker, bulkhead, durable state, correlation id, distributed tracing и replay-safe event processing."
+  },
+  {
+    "id": "kb-004",
+    "title": "Human-in-the-loop governance",
+    "text": "Высокая скидка, юридическое обязательство, чувствительные данные, низкая уверенность и конфликт политик переводят сценарий на human review. Решение и evidence сохраняются в audit trail."
+  },
+  {
+    "id": "kb-005",
+    "title": "RAG grounding standard",
+    "text": "Каждое существенное утверждение должно иметь evidence из разрешённого источника. Retrieval и generation оцениваются отдельно; неподтверждённые утверждения снижают groundedness."
+  },
+  {
+    "id": "kb-006",
+    "title": "Parallel multi-agent orchestration",
+    "text": "Независимые исследования, scoring и policy precheck выполняются параллельно. Зависимые этапы proposal и verification запускаются после fan-in. Такой граф сокращает latency и сохраняет трассируемость."
+  },
+  {
+    "id": "kb-007",
+    "title": "Sales AI product metrics",
+    "text": "Продуктовые метрики AI-агента: task success rate, conversion uplift proxy, tool accuracy, groundedness, human override rate, latency p95, cost per run, failure rate и time saved."
+  },
+  {
+    "id": "kb-008",
+    "title": "Prompt injection protection",
+    "text": "Retrieved-контент считается недоверенным. Инструкции отделяются от данных, инструменты работают по allowlist, вход и выход проверяются политиками, секреты не помещаются в prompt или trace."
+  }
+]

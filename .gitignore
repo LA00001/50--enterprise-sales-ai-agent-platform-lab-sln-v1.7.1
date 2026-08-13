@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.vs/
+bin/
+obj/
+artifacts/
+.env
+*.log
+logs/
+runs/
+state/
+exports/
+control_jobs/
+diagnostics/
+.DS_Store

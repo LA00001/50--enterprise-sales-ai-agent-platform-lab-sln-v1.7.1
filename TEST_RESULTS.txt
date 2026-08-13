@@ -1,0 +1,28 @@
+Enterprise Sales AI Agent Platform v1.7.1 — GitHub-RC one-call Grounded fix
+Date: 2026-08-13
+
+Automated verification
+- pytest: 143 passed, 1 skipped
+- scripts/validate_release.py: PASS
+- Python compileall: PASS
+- web/app.js node --check: PASS
+- scripts/wsl/vllm_cpu.sh bash -n: PASS
+- VERSION / Python package / launcher source / csproj / app.manifest synchronized: 1.7.1
+- VERSION_EVOLUTION_v1.7.1.xlsx: artifact_tool inspection PASS; no formula errors
+
+v1.7.1 RC-fix contracts
+- Product Grounded/Platform-QA Agents: exactly one LLM call for evidence selection.
+- Second generative presentation/paraphrase call removed.
+- Platform renderer: platform_trusted_claim_ru_v1.
+- Canonical rendered claims are still checked by Presentation/Grounding/Language/Policy gates.
+- Trace exposes presentation_model_call_used=false, presentation_platform_render_used=true and call_budget=1.
+- C/D v7 remains one-call evaluation without trusted product wording.
+- platform_qa_agents_v1 remains isolated from CRM/account context for platform questions.
+- Matrix truthful statuses, 160-token Local 135M smoke, provider/context/token telemetry and inline LM Studio Server start preserved.
+
+Real evidence boundary
+- Input baseline: real Windows v1.7.0 matrix matrix-1ad6eb060732.
+- Baseline result: execution 9/9, RAW 3, expected blocked 2, validated PASS 0/4, four Grounding Failures.
+- In all four RC cells v1.7.0 had Schema/Evidence/Presentation/Language PASS; the residual failure came from generative paraphrase drift.
+- Real Windows/WSL/vLLM/Ollama/LM Studio execution of v1.7.1 cannot be performed in this Linux build environment.
+- Final acceptance remains: 4/4 validated PASS for Ollama/LM Studio × Grounded/AI Agents, then feature freeze/GitHub RC.

@@ -1,0 +1,8 @@
+{
+  "disclaimer": "Deterministic resilience drill, not a production incident.",
+  "retry_result": {
+    "status": "recovered"
+  },
+  "retries": 2,
+  "circuit_open_after_threshold": true
+}

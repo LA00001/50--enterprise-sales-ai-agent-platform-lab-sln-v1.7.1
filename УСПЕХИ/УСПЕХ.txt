@@ -1,0 +1,79 @@
+{
+  "final": {
+    "brief": "EXECUTIVE BRIEF\n\nЦель\nПодготовить executive brief, оценить возможности и предложить измеримый AI-пилот.\n\nПодтверждённый контекст\nСеверная Металлургия: отрасль металлургия, выручка 145 млрд ₽; активных возможностей: 2.\n\nПредлагаемый пилот\n- Производство данных для анализа 20 активных возможностей.\n- Изменение показателей эффективности производства (до/среди) и снижение времени выполнения задач (до/среди).\n\nИзмеримые KPI\nДо запуска согласовать baseline, target, источник данных и период измерения.\n\nСтоимость\n782 миллионов рублей, с учетом дисконтированного процента - 782 миллионов рублей.\n\nРиски и ограничения\n- Наличие данных для анализа.\n- Поддержка AI-технологий в компании.\n- Согласование пилота и измеримых критериев эффекта с solution_architectом.\n\nСледующие шаги\n1. Подготовить executive brief с подтверждёнными потребностями (продажный менеджер).\n2. Провести discovery-встречу по двум основным болям (администратор компании).\n3. Согласовать пилот и измеримые критериев эффекта с solution_architectом.\n\nМаркер:",
+    "policy_verdict": {
+      "allowed": true,
+      "requires_human_approval": false,
+      "sensitive_hits": [],
+      "unsupported_claims": [],
+      "evidence_count": 7,
+      "policy_version": "sales-policy-v3"
+    },
+    "generation": {
+      "provider": "openai_compatible",
+      "model": "sales-local",
+      "usage": {
+        "prompt_tokens": 877,
+        "completion_tokens": 273,
+        "total_tokens": 1150
+      },
+      "fallback_used": false,
+      "fallback_reason": "",
+      "finish_reason": "stop",
+      "normalized": true,
+      "normalization": {
+        "filled_sections": [
+          "Подтверждённый контекст",
+          "Измеримые KPI"
+        ],
+        "alias_normalized": true,
+        "markdown_normalized": true,
+        "trailing_noise_removed": false,
+        "section_order_rebuilt": true
+      },
+      "format_contract": {
+        "valid": true,
+        "structure_valid": true,
+        "finish_reason_valid": true,
+        "finish_reason": "stop",
+        "required_finish_reason": "stop",
+        "markdown_normalized": false,
+        "alias_normalized": false,
+        "trailing_noise_removed": false,
+        "required_sections": [
+          "EXECUTIVE BRIEF",
+          "Цель",
+          "Подтверждённый контекст",
+          "Предлагаемый пилот",
+          "Измеримые KPI",
+          "Риски и ограничения",
+          "Следующие шаги"
+        ],
+        "missing_sections": [],
+        "duplicate_sections": [],
+        "empty_sections": [],
+        "filled_sections": []
+      }
+    }
+  },
+  "metrics": {
+    "duration_ms": 54115.327,
+    "agent_count": 6,
+    "tool_calls": 16,
+    "parallel": true,
+    "requires_human_approval": false,
+    "evidence_count": 7,
+    "cost_proxy_tokens": 156,
+    "llm_calls": 2,
+    "llm_fallback_count": 0,
+    "fallback_used": false,
+    "llm_providers": [
+      "openai_compatible"
+    ],
+    "llm_models": [
+      "sales-local"
+    ],
+    "llm_format_valid": true
+  },
+  "error": null
+}
